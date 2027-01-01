@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Molten Stars: 1600°C Iron Fireworks — Interactive WebGL2 artisan simulation of Dashuhua molten-iron pyrotechnics.">
+<link rel="icon" type="image/png" href="yoola-assets/icon.png">
+<title>Molten Stars: 1600°C Iron Fireworks</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #040814;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  #stage-root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 62%, #0c1733 0%, #040814 75%);
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  #game, #game-2d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #game-2d {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage-root">
+  <canvas id="game"></canvas>
+  <canvas id="game-2d"></canvas>
+</div>
+<script>
+  window.canvas = document.getElementById("game");
+  window.fallbackCanvas2D = document.getElementById("game-2d");
+</script>
+<script src="gameplay/core/web-runtime.js"></script>
+<script src="gameplay/play/levels.js"></script>
+<script src="gameplay/play/state.js"></script>
+<script src="gameplay/render/render.js"></script>
+<script src="gameplay/play/input.js"></script>
+</body>
+</html>
